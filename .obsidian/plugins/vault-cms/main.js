@@ -110,10 +110,10 @@ var GitManager_exports = {};
 __export(GitManager_exports, {
   GitManager: () => GitManager
 });
-var import_obsidian15, import_child_process, import_util, path9, fs6, execAsync, execFileAsync, GitManager;
+var import_obsidian16, import_child_process, import_util, path9, fs6, execAsync, execFileAsync, GitManager;
 var init_GitManager = __esm({
   "src/utils/GitManager.ts"() {
-    import_obsidian15 = require("obsidian");
+    import_obsidian16 = require("obsidian");
     import_child_process = require("child_process");
     import_util = require("util");
     path9 = __toESM(require("path"), 1);
@@ -395,7 +395,7 @@ username=${username}
           },
           body: JSON.stringify({ default_branch: branch })
         };
-        const response = await (0, import_obsidian15.requestUrl)(params);
+        const response = await (0, import_obsidian16.requestUrl)(params);
         if (response.status !== 200) {
           let msg = `Failed to set default branch: HTTP ${response.status}`;
           try {
@@ -426,7 +426,7 @@ username=${username}
           })
         };
         try {
-          const response = await (0, import_obsidian15.requestUrl)(params);
+          const response = await (0, import_obsidian16.requestUrl)(params);
           if (response.status === 422) {
             throw new Error("Repository name already exists on your GitHub account.");
           }
@@ -482,7 +482,7 @@ username=${username}
               "Accept": "application/vnd.github.v3+json"
             }
           };
-          const response = await (0, import_obsidian15.requestUrl)(params);
+          const response = await (0, import_obsidian16.requestUrl)(params);
           if (response.status === 200) {
             const login = ((_a = response.json) == null ? void 0 : _a.login) || "";
             const scopesHeader = this.readHeader(response.headers, "x-oauth-scopes");
@@ -513,7 +513,7 @@ __export(main_exports, {
   default: () => VaultCMSPlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian28 = require("obsidian");
+var import_obsidian29 = require("obsidian");
 
 // src/settings.ts
 var DEFAULT_SETTINGS = {
@@ -571,10 +571,10 @@ var DEFAULT_SETTINGS = {
 };
 
 // src/ui/SettingsTab.ts
-var import_obsidian27 = require("obsidian");
+var import_obsidian28 = require("obsidian");
 
 // src/ui/SetupWizardModal.ts
-var import_obsidian23 = require("obsidian");
+var import_obsidian24 = require("obsidian");
 
 // src/utils/ImageManagerConfig.ts
 var import_obsidian = require("obsidian");
@@ -10679,9 +10679,10 @@ var PluginConfigurationStep = class extends BaseWizardStep {
 };
 
 // src/ui/wizard/OptionalPluginsStep.ts
-var import_obsidian12 = require("obsidian");
+var import_obsidian13 = require("obsidian");
 
 // src/utils/PluginManager.ts
+var import_obsidian12 = require("obsidian");
 var PluginManager = class {
   constructor(app) {
     this.app = app;
@@ -10731,7 +10732,8 @@ var PluginManager = class {
       "zenmode",
       "cmdr",
       "simple-focus",
-      "tag-wrangler"
+      // Obsidian 1.16 renames, moves, and nests tags natively.
+      ...(0, import_obsidian12.requireApiVersion)("1.16.0") ? [] : ["tag-wrangler"]
     ];
     const optionalPlugins = [
       "editing-toolbar",
@@ -10802,7 +10804,8 @@ var OptionalPluginsStep = class extends BaseWizardStep {
       { id: "file-name-history", name: "File Name History", category: "nice-to-have", source: "community" },
       { id: "data-files-editor", name: "Data Files Editor", category: "nice-to-have", source: "brat", repo: "davidvkimball/obsidian-data-files-editor" },
       { id: "link-as", name: "Link As", category: "nice-to-have", source: "community" },
-      { id: "tag-wrangler", name: "Tag Wrangler", category: "nice-to-have", source: "community" },
+      // Obsidian 1.16 renames, moves, and nests tags natively, so Tag Wrangler is only offered on older versions.
+      ...(0, import_obsidian13.requireApiVersion)("1.16.0") ? [] : [{ id: "tag-wrangler", name: "Tag Wrangler", category: "nice-to-have", source: "community" }],
       { id: "vault-nickname", name: "Vault Nickname", category: "nice-to-have", source: "community" },
       { id: "zenmode", name: "Zen Mode", category: "nice-to-have", source: "community" },
       { id: "explorer-focus", name: "Explorer Focus", category: "nice-to-have", source: "community" }
@@ -10855,7 +10858,7 @@ var OptionalPluginsStep = class extends BaseWizardStep {
         });
         const content = details.createDiv({ attr: { style: "padding: 0.5rem 0.5rem 0.5rem 1.5rem; border-left: 2px solid var(--background-modifier-border);" } });
         for (const plugin of [...missingEssential, ...missingNiceToHave]) {
-          const setting = new import_obsidian12.Setting(content).setName(plugin.name).setDesc(plugin.category === "essential" ? "Recommended" : "Optional");
+          const setting = new import_obsidian13.Setting(content).setName(plugin.name).setDesc(plugin.category === "essential" ? "Recommended" : "Optional");
           setting.nameEl.style.fontSize = "0.9em";
           setting.descEl.style.fontSize = "0.8em";
           if (plugin.source === "community") {
@@ -10873,7 +10876,7 @@ var OptionalPluginsStep = class extends BaseWizardStep {
     const toolbarDiv = containerEl.createDiv({
       attr: { style: "margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--background-modifier-border);" }
     });
-    new import_obsidian12.Setting(toolbarDiv).setName("Enable Editing Toolbar").setDesc("Show the visual editing toolbar for formatting text").addToggle((toggle) => toggle.setValue(this.state.enableEditingToolbar).onChange((value) => {
+    new import_obsidian13.Setting(toolbarDiv).setName("Enable Editing Toolbar").setDesc("Show the visual editing toolbar for formatting text").addToggle((toggle) => toggle.setValue(this.state.enableEditingToolbar).onChange((value) => {
       this.state.enableEditingToolbar = value;
     }));
   }
@@ -10894,15 +10897,15 @@ var OptionalPluginsStep = class extends BaseWizardStep {
         this.state.disabledPlugins.push(plugin.id);
       }
     }
-    const setting = new import_obsidian12.Setting(container).setName(plugin.name).setDesc(isCurrentlyEnabled ? "Installed and enabled" : "Installed but disabled");
+    const setting = new import_obsidian13.Setting(container).setName(plugin.name).setDesc(isCurrentlyEnabled ? "Installed and enabled" : "Installed but disabled");
     setting.nameEl.style.fontSize = "0.9em";
     setting.descEl.style.fontSize = "0.8em";
     const iconContainer = setting.controlEl.createDiv({ cls: "vault-cms-plugin-status" });
     if (isCurrentlyEnabled) {
-      (0, import_obsidian12.setIcon)(iconContainer, "lucide-check-circle-2");
+      (0, import_obsidian13.setIcon)(iconContainer, "lucide-check-circle-2");
       setCssProps6(iconContainer, { color: "var(--text-success)" });
     } else {
-      (0, import_obsidian12.setIcon)(iconContainer, "lucide-x-circle");
+      (0, import_obsidian13.setIcon)(iconContainer, "lucide-x-circle");
       setCssProps6(iconContainer, { color: "var(--text-error)" });
     }
   }
@@ -10918,10 +10921,10 @@ var OptionalPluginsStep = class extends BaseWizardStep {
 };
 
 // src/ui/wizard/IgnoreStep.ts
-var import_obsidian14 = require("obsidian");
+var import_obsidian15 = require("obsidian");
 
 // src/utils/ProjectOptimizer.ts
-var import_obsidian13 = require("obsidian");
+var import_obsidian14 = require("obsidian");
 var path8 = __toESM(require("path"), 1);
 var fs5 = __toESM(require("fs"), 1);
 init_VaultPathHelper();
@@ -11294,10 +11297,10 @@ var ProjectOptimizer = class {
   renderStatus(container, status) {
     const statusEl = container.createDiv({ cls: "vault-cms-plugin-status" });
     if (status === "configured") {
-      (0, import_obsidian13.setIcon)(statusEl, "lucide-check-circle-2");
+      (0, import_obsidian14.setIcon)(statusEl, "lucide-check-circle-2");
       setCssProps7(statusEl, { color: "var(--text-success)" });
     } else {
-      (0, import_obsidian13.setIcon)(statusEl, "lucide-alert-circle");
+      (0, import_obsidian14.setIcon)(statusEl, "lucide-alert-circle");
       setCssProps7(statusEl, { color: "var(--text-warning)" });
     }
   }
@@ -11319,16 +11322,16 @@ var IgnoreStep = class extends BaseWizardStep {
     containerEl.createEl("p", {
       text: "Optimize your project by ignoring Obsidian-specific files in Git and Vite."
     });
-    this.gitSetting = new import_obsidian14.Setting(containerEl);
+    this.gitSetting = new import_obsidian15.Setting(containerEl);
     this.updateGitSetting(status.gitIgnoreStatus);
-    this.viteSetting = new import_obsidian14.Setting(containerEl);
+    this.viteSetting = new import_obsidian15.Setting(containerEl);
     this.updateViteSetting(status.viteIgnoreStatus);
     if (status.gitHooksStatus !== "none") {
-      this.hooksSetting = new import_obsidian14.Setting(containerEl);
+      this.hooksSetting = new import_obsidian15.Setting(containerEl);
       this.updateHooksSetting(status.gitHooksStatus);
     }
     if (status.githubAutomationStatus !== "none") {
-      this.workflowsSetting = new import_obsidian14.Setting(containerEl);
+      this.workflowsSetting = new import_obsidian15.Setting(containerEl);
       this.updateWorkflowsSetting(status.githubAutomationStatus, status.githubAutomationFiles);
     }
     return Promise.resolve();
@@ -11340,11 +11343,11 @@ var IgnoreStep = class extends BaseWizardStep {
         try {
           await this.optimizer.configureGitIgnore();
           this.state.ignoreConfig.gitIgnoreConfigured = true;
-          new import_obsidian14.Notice(".gitignore updated");
+          new import_obsidian15.Notice(".gitignore updated");
           const newStatus = await this.optimizer.getStatus();
           this.updateGitSetting(newStatus.gitIgnoreStatus);
         } catch (error) {
-          new import_obsidian14.Notice(`Failed to update .gitignore: ${error instanceof Error ? error.message : String(error)}`);
+          new import_obsidian15.Notice(`Failed to update .gitignore: ${error instanceof Error ? error.message : String(error)}`);
         }
       });
     });
@@ -11357,11 +11360,11 @@ var IgnoreStep = class extends BaseWizardStep {
         try {
           await this.optimizer.configureViteIgnore();
           this.state.ignoreConfig.viteIgnoreConfigured = true;
-          new import_obsidian14.Notice("Vite optimization applied");
+          new import_obsidian15.Notice("Vite optimization applied");
           const newStatus = await this.optimizer.getStatus();
           this.updateViteSetting(newStatus.viteIgnoreStatus);
         } catch (error) {
-          new import_obsidian14.Notice(`Failed to update Vite config: ${error instanceof Error ? error.message : String(error)}`);
+          new import_obsidian15.Notice(`Failed to update Vite config: ${error instanceof Error ? error.message : String(error)}`);
         }
       });
     });
@@ -11374,11 +11377,11 @@ var IgnoreStep = class extends BaseWizardStep {
         button.setButtonText("Neutralize").setCta().onClick(async () => {
           try {
             this.optimizer.neutralizeGitHooks();
-            new import_obsidian14.Notice("Git hooks neutralized");
+            new import_obsidian15.Notice("Git hooks neutralized");
             const newStatus = await this.optimizer.getStatus();
             this.updateHooksSetting(newStatus.gitHooksStatus);
           } catch (error) {
-            new import_obsidian14.Notice(`Failed to neutralize git hooks: ${error instanceof Error ? error.message : String(error)}`);
+            new import_obsidian15.Notice(`Failed to neutralize git hooks: ${error instanceof Error ? error.message : String(error)}`);
           }
         });
       });
@@ -11396,11 +11399,11 @@ var IgnoreStep = class extends BaseWizardStep {
         button.setButtonText("Remove").setWarning().onClick(async () => {
           try {
             const removed = this.optimizer.removeGithubAutomation();
-            new import_obsidian14.Notice(`Removed Dependabot config (${removed} file${removed === 1 ? "" : "s"})`);
+            new import_obsidian15.Notice(`Removed Dependabot config (${removed} file${removed === 1 ? "" : "s"})`);
             const newStatus = await this.optimizer.getStatus();
             this.updateWorkflowsSetting(newStatus.githubAutomationStatus, newStatus.githubAutomationFiles);
           } catch (error) {
-            new import_obsidian14.Notice(`Failed to remove Dependabot config: ${error instanceof Error ? error.message : String(error)}`);
+            new import_obsidian15.Notice(`Failed to remove Dependabot config: ${error instanceof Error ? error.message : String(error)}`);
           }
         });
       });
@@ -11419,11 +11422,11 @@ var IgnoreStep = class extends BaseWizardStep {
 };
 
 // src/ui/wizard/GitSetupStep.ts
-var import_obsidian21 = require("obsidian");
+var import_obsidian22 = require("obsidian");
 init_GitManager();
 
 // src/utils/BasesCMSConfig.ts
-var import_obsidian16 = require("obsidian");
+var import_obsidian17 = require("obsidian");
 var BasesCMSConfigurator = class {
   constructor(app) {
     this.app = app;
@@ -11462,7 +11465,7 @@ var BasesCMSConfigurator = class {
       }
     }
     const baseFileAbstract = this.app.vault.getAbstractFileByPath(baseFilePath);
-    let baseFile = baseFileAbstract instanceof import_obsidian16.TFile ? baseFileAbstract : null;
+    let baseFile = baseFileAbstract instanceof import_obsidian17.TFile ? baseFileAbstract : null;
     let existingBase = null;
     if (baseFile) {
       try {
@@ -11480,7 +11483,7 @@ var BasesCMSConfigurator = class {
     const viewCount = viewMatches ? viewMatches.length : 0;
     console.debug("BasesCMSConfig: Generated", viewCount, "views in base content");
     const baseFileAbstract2 = this.app.vault.getAbstractFileByPath(baseFilePath);
-    baseFile = baseFileAbstract2 instanceof import_obsidian16.TFile ? baseFileAbstract2 : null;
+    baseFile = baseFileAbstract2 instanceof import_obsidian17.TFile ? baseFileAbstract2 : null;
     if (baseFile) {
       console.debug(`BasesCMSConfig: Modifying existing ${baseFilePath} file`);
       try {
@@ -11510,7 +11513,7 @@ var BasesCMSConfigurator = class {
             for (let i = 0; i < 10; i++) {
               await new Promise((resolve11) => setTimeout(resolve11, 200));
               const retryFileAbstract = this.app.vault.getAbstractFileByPath(baseFilePath);
-              const retryFile = retryFileAbstract instanceof import_obsidian16.TFile ? retryFileAbstract : null;
+              const retryFile = retryFileAbstract instanceof import_obsidian17.TFile ? retryFileAbstract : null;
               if (retryFile) {
                 await this.app.vault.modify(retryFile, baseContent);
                 console.debug(`BasesCMSConfig: Successfully modified Home.base file on retry ${i + 1}`);
@@ -11927,7 +11930,7 @@ var SEOConfigurator = class {
 };
 
 // src/utils/PropertyOverFileNameConfig.ts
-var import_obsidian17 = require("obsidian");
+var import_obsidian18 = require("obsidian");
 var PropertyOverFileNameConfigurator = class {
   constructor(app) {
     this.app = app;
@@ -11973,7 +11976,7 @@ var PropertyOverFileNameConfigurator = class {
     try {
       let existingData = {};
       const dataFile = this.app.vault.getAbstractFileByPath(pluginDataPath);
-      if (dataFile instanceof import_obsidian17.TFile) {
+      if (dataFile instanceof import_obsidian18.TFile) {
         existingData = JSON.parse(await this.app.vault.read(dataFile));
       }
       console.debug("PropertyOverFileNameConfig: Using fallback file method");
@@ -11992,7 +11995,7 @@ var PropertyOverFileNameConfigurator = class {
       }
       console.debug("PropertyOverFileNameConfig: Final mergedData.enableMdxSupport =", mergedData.enableMdxSupport);
       console.debug("PropertyOverFileNameConfig: Final mergedData =", JSON.stringify(mergedData));
-      if (dataFile instanceof import_obsidian17.TFile) {
+      if (dataFile instanceof import_obsidian18.TFile) {
         await this.app.vault.modify(dataFile, JSON.stringify(mergedData, null, 2));
       } else {
         const pluginDir = `${configDir}/plugins/${pluginId}`;
@@ -12016,7 +12019,7 @@ var PropertyOverFileNameConfigurator = class {
 };
 
 // src/utils/UITweakerConfig.ts
-var import_obsidian18 = require("obsidian");
+var import_obsidian19 = require("obsidian");
 var UITweakerConfigurator = class {
   constructor(app) {
     this.app = app;
@@ -12076,7 +12079,7 @@ var UITweakerConfigurator = class {
     const pluginDataPath = `${configDir}/plugins/${pluginId}/data.json`;
     let existingData = {};
     const dataFile = this.app.vault.getAbstractFileByPath(pluginDataPath);
-    if (dataFile instanceof import_obsidian18.TFile) {
+    if (dataFile instanceof import_obsidian19.TFile) {
       try {
         existingData = JSON.parse(await this.app.vault.read(dataFile));
       } catch (error) {
@@ -12097,7 +12100,7 @@ var UITweakerConfigurator = class {
       }
     }
     const content = JSON.stringify(existingData, null, 2);
-    if (dataFile instanceof import_obsidian18.TFile) {
+    if (dataFile instanceof import_obsidian19.TFile) {
       await this.app.vault.modify(dataFile, content);
     } else {
       await this.app.vault.create(pluginDataPath, content);
@@ -12107,7 +12110,7 @@ var UITweakerConfigurator = class {
 };
 
 // src/utils/DataFilesEditorConfig.ts
-var import_obsidian19 = require("obsidian");
+var import_obsidian20 = require("obsidian");
 var DataFilesEditorConfigurator = class {
   constructor(app) {
     this.app = app;
@@ -12170,7 +12173,7 @@ var DataFilesEditorConfigurator = class {
     const pluginDataPath = `${configDir}/plugins/${pluginId}/data.json`;
     let existingData = {};
     const dataFile = this.app.vault.getAbstractFileByPath(pluginDataPath);
-    if (dataFile instanceof import_obsidian19.TFile) {
+    if (dataFile instanceof import_obsidian20.TFile) {
       try {
         existingData = JSON.parse(await this.app.vault.read(dataFile));
       } catch (error) {
@@ -12191,7 +12194,7 @@ var DataFilesEditorConfigurator = class {
       }
     }
     const content = JSON.stringify(existingData, null, 2);
-    if (dataFile instanceof import_obsidian19.TFile) {
+    if (dataFile instanceof import_obsidian20.TFile) {
       await this.app.vault.modify(dataFile, content);
     } else {
       await this.app.vault.create(pluginDataPath, content);
@@ -12342,7 +12345,7 @@ var ConfigFlushService = class {
 init_ProjectRootResolver();
 
 // src/ui/wizard/DeploymentStep.ts
-var import_obsidian20 = require("obsidian");
+var import_obsidian21 = require("obsidian");
 init_ProjectRootResolver();
 var path10 = __toESM(require("path"), 1);
 var DeploymentStep = class extends BaseWizardStep {
@@ -12428,7 +12431,7 @@ var DeploymentStep = class extends BaseWizardStep {
     }
     const platforms = this.getPlatforms();
     for (const platform of platforms) {
-      const setting = new import_obsidian20.Setting(containerEl);
+      const setting = new import_obsidian21.Setting(containerEl);
       setting.setName(platform.name);
       setting.setDesc(platform.description);
       setting.addButton((btn) => {
@@ -12478,7 +12481,7 @@ var DeploymentStep = class extends BaseWizardStep {
         return;
       }
       fs7.writeFileSync(filePath, content, "utf-8");
-      new import_obsidian20.Notice(`Created ${filename}`);
+      new import_obsidian21.Notice(`Created ${filename}`);
     } catch (e) {
     }
   }
@@ -12623,7 +12626,7 @@ var GitSetupStep = class extends BaseWizardStep {
     } else {
       setupContent.createEl("h3", { text: "Update GitHub Connection" });
     }
-    const patSetting = new import_obsidian21.Setting(setupContent).setName("GitHub Personal Access Token").setDesc("Stored securely in Obsidian Secrets.").addExtraButton((btn) => {
+    const patSetting = new import_obsidian22.Setting(setupContent).setName("GitHub Personal Access Token").setDesc("Stored securely in Obsidian Secrets.").addExtraButton((btn) => {
       btn.setIcon("link").setTooltip("Generate a new Personal access token on GitHub").onClick(() => {
         const description = encodeURIComponent((this.state.gitConfig.repoName || "Project") + " (Vault CMS)");
         window.open(`https://github.com/settings/tokens/new?scopes=repo,workflow&description=${description}`);
@@ -12652,7 +12655,7 @@ var GitSetupStep = class extends BaseWizardStep {
           token = (_a2 = this.app.secretStorage) == null ? void 0 : _a2.getSecret("vault-cms-github-pat");
         }
         if (!token) {
-          new import_obsidian21.Notice("Please enter or paste your GitHub Personal Access Token.");
+          new import_obsidian22.Notice("Please enter or paste your GitHub Personal Access Token.");
           return;
         }
         button.setDisabled(true);
@@ -12662,7 +12665,7 @@ var GitSetupStep = class extends BaseWizardStep {
           const verified = await this.gitManager.verifyToken(token);
           if (verified && verified.login) {
             const username = verified.login;
-            new import_obsidian21.Notice(`Token verified successfully as ${username}!`);
+            new import_obsidian22.Notice(`Token verified successfully as ${username}!`);
             patStatus.createSpan({ text: `\u2713 Verified as `, attr: { style: "color: var(--text-success);" } });
             patStatus.createEl("b", { text: username });
             const scopes = verified.scopes;
@@ -12681,7 +12684,7 @@ var GitSetupStep = class extends BaseWizardStep {
               warn2.appendChild(document.createTextNode(
                 ". Required to push GitHub Actions files (`.github/workflows/*.yml`) that most Astro starters ship with."
               ));
-              new import_obsidian21.Notice(
+              new import_obsidian22.Notice(
                 "Token verified, but it is missing the `workflow` scope. Regenerate with both `repo` and `workflow` checked, or the initial push will fail."
               );
             }
@@ -12698,20 +12701,20 @@ var GitSetupStep = class extends BaseWizardStep {
             button.buttonEl.style.backgroundColor = "var(--interactive-accent)";
             button.buttonEl.style.color = "var(--text-on-accent)";
           } else {
-            new import_obsidian21.Notice("Invalid token or GitHub API error.");
+            new import_obsidian22.Notice("Invalid token or GitHub API error.");
             patStatus.createSpan({ text: "\u2717 Invalid token or GitHub API error.", attr: { style: "color: var(--text-error);" } });
             button.setButtonText("Verify Token");
             button.setDisabled(false);
           }
         } catch (e) {
-          new import_obsidian21.Notice("Verification failed. Check your connection.");
+          new import_obsidian22.Notice("Verification failed. Check your connection.");
           patStatus.createSpan({ text: "\u2717 Verification failed. Check your connection.", attr: { style: "color: var(--text-error);" } });
           button.setButtonText("Verify Token");
           button.setDisabled(false);
         }
       });
     });
-    new import_obsidian21.Setting(setupContent).setName(remoteUrl ? "New Repository Name" : "Repository Name").setDesc("The name of your GitHub repository.").addText((text) => {
+    new import_obsidian22.Setting(setupContent).setName(remoteUrl ? "New Repository Name" : "Repository Name").setDesc("The name of your GitHub repository.").addText((text) => {
       const defaultName = projectRoot ? projectRoot.split(/[\\/]/).pop() : "";
       const initialValue = this.state.gitConfig.repoName || defaultName || "";
       if (!this.state.gitConfig.repoName) {
@@ -12721,17 +12724,17 @@ var GitSetupStep = class extends BaseWizardStep {
         this.state.gitConfig.repoName = value.trim();
       });
     });
-    new import_obsidian21.Setting(setupContent).setName("Description").setDesc("A short description for your repository.").addText((text) => {
+    new import_obsidian22.Setting(setupContent).setName("Description").setDesc("A short description for your repository.").addText((text) => {
       text.setPlaceholder("My personal blog").setValue(this.state.gitConfig.repoDescription || "").onChange((value) => {
         this.state.gitConfig.repoDescription = value.trim();
       });
     });
-    new import_obsidian21.Setting(setupContent).setName("Private Repository").setDesc("Keep this repository private and hidden from the public.").addToggle((toggle) => {
+    new import_obsidian22.Setting(setupContent).setName("Private Repository").setDesc("Keep this repository private and hidden from the public.").addToggle((toggle) => {
       toggle.setValue(this.state.gitConfig.isPrivate).onChange((value) => {
         this.state.gitConfig.isPrivate = value;
       });
     });
-    new import_obsidian21.Setting(setupContent).setName("Default Branch").setDesc('The name of the initial branch ("main" or "master").').addText((text) => {
+    new import_obsidian22.Setting(setupContent).setName("Default Branch").setDesc('The name of the initial branch ("main" or "master").').addText((text) => {
       const initialBranch = this.state.gitConfig.branchName || "main";
       if (!this.state.gitConfig.branchName) {
         this.state.gitConfig.branchName = initialBranch;
@@ -12740,14 +12743,14 @@ var GitSetupStep = class extends BaseWizardStep {
         this.state.gitConfig.branchName = value.trim() || "main";
       });
     });
-    new import_obsidian21.Setting(setupContent).setName("Auto-configure Git plugin").setDesc('Automatically set up the "Git" plugin to work with this project.').addToggle((toggle) => {
+    new import_obsidian22.Setting(setupContent).setName("Auto-configure Git plugin").setDesc('Automatically set up the "Git" plugin to work with this project.').addToggle((toggle) => {
       toggle.setValue(this.state.gitConfig.autoConfigureObsidianGit).onChange((value) => {
         this.state.gitConfig.autoConfigureObsidianGit = value;
       });
     });
     const actionContainer = setupContent.createDiv({ cls: "git-action-container", attr: { style: "margin-top: 2rem;" } });
     let buttonText = isRepo ? remoteUrl ? "Update Remote & Push" : "Connect to GitHub" : "Initialize & Push to GitHub";
-    const createBtn = new import_obsidian21.ButtonComponent(actionContainer).setButtonText(buttonText).setCta().onClick(async () => {
+    const createBtn = new import_obsidian22.ButtonComponent(actionContainer).setButtonText(buttonText).setCta().onClick(async () => {
       await this.handleGitSetup(createBtn, isRepo, !!remoteUrl);
     });
     configContainer.createEl("p", {
@@ -12768,12 +12771,12 @@ var GitSetupStep = class extends BaseWizardStep {
     }
     const token = pat;
     if (!token || token === "********" || token === "vault-cms-github-pat" || !projectRoot) {
-      new import_obsidian21.Notice("Please provide a valid Token and ensure project root is detected.");
+      new import_obsidian22.Notice("Please provide a valid Token and ensure project root is detected.");
       button.setDisabled(false);
       return;
     }
     if (!alreadyHasRemote && !repoName) {
-      new import_obsidian21.Notice("Please provide a Repository Name.");
+      new import_obsidian22.Notice("Please provide a Repository Name.");
       button.setDisabled(false);
       return;
     }
@@ -12783,12 +12786,12 @@ var GitSetupStep = class extends BaseWizardStep {
     try {
       if (!alreadyRepo) {
         await this.gitManager.initRepo(projectRoot);
-        new import_obsidian21.Notice("Local Git repository initialized.");
+        new import_obsidian22.Notice("Local Git repository initialized.");
       }
-      new import_obsidian21.Notice(alreadyHasRemote ? "Creating new GitHub repository..." : "Creating GitHub repository...");
+      new import_obsidian22.Notice(alreadyHasRemote ? "Creating new GitHub repository..." : "Creating GitHub repository...");
       const repoInfo = await this.gitManager.createGitHubRepo(token, repoName, repoDescription || "", isPrivate);
       await this.gitManager.setRemote(projectRoot, repoInfo.clone_url);
-      new import_obsidian21.Notice(`Successfully ${alreadyHasRemote ? "updated" : "connected"} to ${repoInfo.html_url}`);
+      new import_obsidian22.Notice(`Successfully ${alreadyHasRemote ? "updated" : "connected"} to ${repoInfo.html_url}`);
       const githubUser = repoInfo.full_name.split("/")[0];
       let credentialsSaved = false;
       try {
@@ -12797,7 +12800,7 @@ var GitSetupStep = class extends BaseWizardStep {
         console.warn("GitSetupStep: Could not save Git credentials:", credentialError);
       }
       if (!credentialsSaved) {
-        new import_obsidian21.Notice(
+        new import_obsidian22.Notice(
           `Your computer has no Git credential manager, so your GitHub token was not saved. When Obsidian Git asks, enter "${githubUser}" as the username and paste your token as the password.`,
           0
         );
@@ -12809,13 +12812,13 @@ var GitSetupStep = class extends BaseWizardStep {
         console.warn("GitSetupStep: Early configuration flush failed, but continuing with sync:", flushError);
       }
       await this.gitManager.initialCommitAndPush(projectRoot, branch, "origin", token);
-      new import_obsidian21.Notice("Successfully synced with GitHub!");
+      new import_obsidian22.Notice("Successfully synced with GitHub!");
       try {
         await this.gitManager.setDefaultBranch(token, repoInfo.full_name, branch);
         console.debug(`GitSetupStep: Set default branch on ${repoInfo.full_name} to ${branch}`);
       } catch (defaultBranchError) {
         console.warn("GitSetupStep: Could not set default branch on GitHub:", defaultBranchError);
-        new import_obsidian21.Notice(
+        new import_obsidian22.Notice(
           `Pushed to GitHub, but could not set "${branch}" as the default branch. You may need to change the default branch manually in repo settings.`
         );
       }
@@ -12828,7 +12831,7 @@ var GitSetupStep = class extends BaseWizardStep {
       this.pendingPat = "";
       this.state.gitConfig.enabled = true;
       button.setButtonText("Success!");
-      new import_obsidian21.Notice("Git setup complete!");
+      new import_obsidian22.Notice("Git setup complete!");
       const selectedPlatform = this.state.deploymentPlatform || "";
       if (selectedPlatform) {
         const platformName = DeploymentStep.getPlatformName(selectedPlatform);
@@ -12836,7 +12839,7 @@ var GitSetupStep = class extends BaseWizardStep {
         if (platformName && deployUrl) {
           const deployContainer = this.containerEl.createDiv({ attr: { style: "margin-top: 1.5rem; padding: 1rem; border: 1px solid var(--interactive-accent); border-radius: 8px; text-align: center;" } });
           deployContainer.createEl("p", { text: `Your code has been pushed. Connect your repo to ${platformName} to go live.` });
-          new import_obsidian21.Setting(deployContainer).addButton((btn) => btn.setButtonText(`Deploy on ${platformName}`).setCta().onClick(() => {
+          new import_obsidian22.Setting(deployContainer).addButton((btn) => btn.setButtonText(`Deploy on ${platformName}`).setCta().onClick(() => {
             window.open(deployUrl);
           }));
         }
@@ -12850,7 +12853,7 @@ var GitSetupStep = class extends BaseWizardStep {
     } catch (error) {
       console.error("Git integration failed:", error);
       const errorMessage = error instanceof Error ? error.message : String(error);
-      new import_obsidian21.Notice(`Setup failed: ${errorMessage}`, 0);
+      new import_obsidian22.Notice(`Setup failed: ${errorMessage}`, 0);
       const actionContainer = button.buttonEl.parentElement;
       if (actionContainer) {
         (_d = actionContainer.querySelector(".git-setup-error")) == null ? void 0 : _d.remove();
@@ -12895,7 +12898,7 @@ var GitSetupStep = class extends BaseWizardStep {
       }
       await this.safeConfigWriter.mergeConfig("obsidian-git", configUpdates);
     }
-    new import_obsidian21.Notice("Obsidian Git plugin configured.");
+    new import_obsidian22.Notice("Obsidian Git plugin configured.");
   }
   validate() {
     return true;
@@ -12909,7 +12912,7 @@ var GitSetupStep = class extends BaseWizardStep {
 };
 
 // src/ui/wizard/FinalizeStep.ts
-var import_obsidian22 = require("obsidian");
+var import_obsidian23 = require("obsidian");
 var FinalizeStep = class extends BaseWizardStep {
   constructor(app, containerEl, state, onNext, onBack, onCancel) {
     super(app, containerEl, state, onNext, onBack, onCancel);
@@ -13021,13 +13024,13 @@ var FinalizeStep = class extends BaseWizardStep {
       }
       this.applied = true;
       if (shouldRestart) {
-        new import_obsidian22.Notice("Configuration applied. Obsidian will now restart...", 3e3);
+        new import_obsidian23.Notice("Configuration applied. Obsidian will now restart...", 3e3);
       } else {
-        new import_obsidian22.Notice("Configuration applied successfully! You may need to restart Obsidian to see all changes.", 8e3);
+        new import_obsidian23.Notice("Configuration applied successfully! You may need to restart Obsidian to see all changes.", 8e3);
       }
     } catch (error) {
       console.error("Failed to apply configuration:", error);
-      new import_obsidian22.Notice("Failed to apply configuration. Please check the console for details.", 6e3);
+      new import_obsidian23.Notice("Failed to apply configuration. Please check the console for details.", 6e3);
     }
   }
   /**
@@ -13343,7 +13346,7 @@ function setCssProps8(element, props) {
     element.style.setProperty(cssKey, value);
   }
 }
-var SetupWizardModal = class extends import_obsidian23.Modal {
+var SetupWizardModal = class extends import_obsidian24.Modal {
   // Track navigation direction for skip logic
   constructor(app, initialState, pluginInstance) {
     var _a, _b, _c, _d, _e;
@@ -13644,7 +13647,7 @@ var SetupWizardModal = class extends import_obsidian23.Modal {
       }
     } catch (error) {
       console.error("Error completing wizard:", error);
-      new import_obsidian23.Notice("Failed to complete setup. Please check the console for details.");
+      new import_obsidian24.Notice("Failed to complete setup. Please check the console for details.");
     } finally {
       this.isCompleting = false;
     }
@@ -13671,12 +13674,12 @@ var SetupWizardModal = class extends import_obsidian23.Modal {
       await this.plugin.saveSettings();
       await this.plugin.loadSettings();
       if (showNotification) {
-        new import_obsidian23.Notice("Configuration saved");
+        new import_obsidian24.Notice("Configuration saved");
       }
     } catch (error) {
       console.error("Error saving wizard state to data.json:", error);
       if (showNotification) {
-        new import_obsidian23.Notice(`Failed to save configuration: ${error instanceof Error ? error.message : String(error)}`);
+        new import_obsidian24.Notice(`Failed to save configuration: ${error instanceof Error ? error.message : String(error)}`);
       }
     }
   }
@@ -13717,9 +13720,9 @@ var SetupWizardModal = class extends import_obsidian23.Modal {
 };
 
 // src/ui/HealthCheckModal.ts
-var import_obsidian24 = require("obsidian");
+var import_obsidian25 = require("obsidian");
 init_ProjectRootResolver();
-var HealthCheckModal = class extends import_obsidian24.Modal {
+var HealthCheckModal = class extends import_obsidian25.Modal {
   constructor(app, plugin) {
     super(app);
     this.results = [];
@@ -13860,7 +13863,7 @@ var HealthCheckModal = class extends import_obsidian24.Modal {
       } else {
         const astroComposerPath = `${configDir}/plugins/astro-composer/data.json`;
         const astroFile = this.app.vault.getAbstractFileByPath(astroComposerPath);
-        if (astroFile instanceof import_obsidian24.TFile) {
+        if (astroFile instanceof import_obsidian25.TFile) {
           const content = await this.app.vault.read(astroFile);
           const data = JSON.parse(content);
           astroComposerContentTypes = ((_c = data.contentTypes) == null ? void 0 : _c.length) || 0;
@@ -13898,7 +13901,7 @@ var HealthCheckModal = class extends import_obsidian24.Modal {
       } else {
         const seoPath = `${configDir}/plugins/seo/data.json`;
         const seoFile = this.app.vault.getAbstractFileByPath(seoPath);
-        if (seoFile instanceof import_obsidian24.TFile) {
+        if (seoFile instanceof import_obsidian25.TFile) {
           const content = await this.app.vault.read(seoFile);
           const data = JSON.parse(content);
           seoScanDirs = data.scanDirectories || "";
@@ -13990,13 +13993,13 @@ var HealthCheckModal = class extends import_obsidian24.Modal {
         const checkItem = checksList.createDiv({ cls: "health-check-item" });
         const statusIcon = checkItem.createSpan({ cls: "health-check-icon" });
         if (check.status === "pass") {
-          (0, import_obsidian24.setIcon)(statusIcon, "lucide-check-circle-2");
+          (0, import_obsidian25.setIcon)(statusIcon, "lucide-check-circle-2");
           statusIcon.addClass("health-check-pass");
         } else if (check.status === "fail") {
-          (0, import_obsidian24.setIcon)(statusIcon, "lucide-alert-circle");
+          (0, import_obsidian25.setIcon)(statusIcon, "lucide-alert-circle");
           statusIcon.addClass("health-check-fail");
         } else {
-          (0, import_obsidian24.setIcon)(statusIcon, "lucide-help-circle");
+          (0, import_obsidian25.setIcon)(statusIcon, "lucide-help-circle");
           statusIcon.addClass("health-check-warning");
         }
         const checkName = checkItem.createSpan({
@@ -14110,11 +14113,11 @@ var HealthCheckModal = class extends import_obsidian24.Modal {
 };
 
 // src/utils/PresetManager.ts
-var import_obsidian26 = require("obsidian");
+var import_obsidian27 = require("obsidian");
 
 // src/ui/ApplyPresetModal.ts
-var import_obsidian25 = require("obsidian");
-var ApplyPresetModal = class extends import_obsidian25.Modal {
+var import_obsidian26 = require("obsidian");
+var ApplyPresetModal = class extends import_obsidian26.Modal {
   constructor(app, backupPath, onConfirm) {
     super(app);
     this.backupPath = backupPath;
@@ -14126,11 +14129,11 @@ var ApplyPresetModal = class extends import_obsidian25.Modal {
     contentEl.createEl("h2", { text: "Preset applied successfully" });
     contentEl.createEl("p", { text: "The preset has been applied successfully. You need to reload Obsidian for all changes to take effect." });
     contentEl.createEl("p", { text: `A backup of your original configuration folder was created at: ${this.backupPath}` });
-    new import_obsidian25.Setting(contentEl).setName("Delete backup and reload").setDesc('Remove the backup folder and reload Obsidian. This is the recommended "clean" option.').addButton((button) => button.setButtonText("Delete and reload").setCta().onClick(() => {
+    new import_obsidian26.Setting(contentEl).setName("Delete backup and reload").setDesc('Remove the backup folder and reload Obsidian. This is the recommended "clean" option.').addButton((button) => button.setButtonText("Delete and reload").setCta().onClick(() => {
       this.close();
       this.onConfirm(true);
     }));
-    new import_obsidian25.Setting(contentEl).setName("Keep backup and reload").setDesc("Keep the backup folder for safety and reload Obsidian.").addButton((button) => button.setButtonText("Keep and reload").onClick(() => {
+    new import_obsidian26.Setting(contentEl).setName("Keep backup and reload").setDesc("Keep the backup folder for safety and reload Obsidian.").addButton((button) => button.setButtonText("Keep and reload").onClick(() => {
       this.close();
       this.onConfirm(false);
     }));
@@ -14148,19 +14151,19 @@ var PresetManager = class {
   }
   async applyPreset(repo, presetName) {
     if (!repo || !presetName) {
-      new import_obsidian26.Notice("Please configure both repository and preset name in settings.");
+      new import_obsidian27.Notice("Please configure both repository and preset name in settings.");
       return;
     }
     try {
-      new import_obsidian26.Notice(`Fetching preset "${presetName}" from ${repo}...`);
+      new import_obsidian27.Notice(`Fetching preset "${presetName}" from ${repo}...`);
       const files = await this.fetchPresetFilesRecursive(repo, presetName);
       if (files.length === 0) {
-        new import_obsidian26.Notice(`No files found for preset "${presetName}" in repo ${repo}.`);
+        new import_obsidian27.Notice(`No files found for preset "${presetName}" in repo ${repo}.`);
         return;
       }
-      new import_obsidian26.Notice("Backing up configuration folder...");
+      new import_obsidian27.Notice("Backing up configuration folder...");
       const backupPath = await this.backupObsidianFolder();
-      new import_obsidian26.Notice(`Downloading and applying ${files.length} files...`);
+      new import_obsidian27.Notice(`Downloading and applying ${files.length} files...`);
       let successCount = 0;
       for (const file of files) {
         if (file.download_url) {
@@ -14173,16 +14176,16 @@ var PresetManager = class {
           }
         }
       }
-      new import_obsidian26.Notice(`Applied ${successCount} files.`);
+      new import_obsidian27.Notice(`Applied ${successCount} files.`);
       new ApplyPresetModal(this.app, backupPath, (deleteBackup) => {
         void (async () => {
           if (deleteBackup) {
             try {
               await this.app.vault.adapter.rmdir(backupPath, true);
-              new import_obsidian26.Notice("Backup deleted.");
+              new import_obsidian27.Notice("Backup deleted.");
             } catch (e) {
               console.error("Failed to delete backup:", e);
-              new import_obsidian26.Notice("Failed to delete backup folder. You may need to remove it manually.");
+              new import_obsidian27.Notice("Failed to delete backup folder. You may need to remove it manually.");
             }
           }
           const appWithCommands = this.app;
@@ -14194,13 +14197,13 @@ var PresetManager = class {
     } catch (error) {
       console.error("Failed to apply preset:", error);
       const message = error instanceof Error ? error.message : String(error);
-      new import_obsidian26.Notice(`Failed to apply preset: ${message}`);
+      new import_obsidian27.Notice(`Failed to apply preset: ${message}`);
     }
   }
   async fetchPresetFilesRecursive(repo, path13) {
     const url = `https://api.github.com/repos/${repo}/contents/${path13}`;
     try {
-      const response = await (0, import_obsidian26.requestUrl)({ url });
+      const response = await (0, import_obsidian27.requestUrl)({ url });
       if (response.status !== 200) {
         throw new Error(`GitHub API returned status ${response.status}`);
       }
@@ -14261,7 +14264,7 @@ var PresetManager = class {
   }
   async downloadAndWriteFile(url, path13) {
     const adapter = this.app.vault.adapter;
-    const response = await (0, import_obsidian26.requestUrl)({ url });
+    const response = await (0, import_obsidian27.requestUrl)({ url });
     if (response.status !== 200) {
       throw new Error(`Failed to download ${path13} from ${url}`);
     }
@@ -14279,7 +14282,7 @@ var PresetManager = class {
 };
 
 // src/ui/SettingsTab.ts
-var SettingsTab = class extends import_obsidian27.PluginSettingTab {
+var SettingsTab = class extends import_obsidian28.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.icon = "lucide-vault";
@@ -14411,17 +14414,17 @@ var SettingsTab = class extends import_obsidian27.PluginSettingTab {
         const isRepo = await GitManager2.isRepo(projectRoot);
         const remoteUrl = isRepo ? await GitManager2.getRemoteUrl(projectRoot) : null;
         isFullyConfigured = isRepo && !!remoteUrl;
-        const statusSetting = new import_obsidian27.Setting(container).setName("Local repository status").setDesc(isRepo ? "Git is initialized at project root." : "Git is NOT initialized at project root.");
+        const statusSetting = new import_obsidian28.Setting(container).setName("Local repository status").setDesc(isRepo ? "Git is initialized at project root." : "Git is NOT initialized at project root.");
         const statusIcon = statusSetting.controlEl.createSpan({
           cls: isRepo ? "git-status-icon-ok" : "git-status-icon-warn",
           attr: { style: `margin-left: 10px; color: ${isRepo ? "var(--text-success)" : "var(--text-warning)"};` }
         });
         statusIcon.setText(isRepo ? "\u2713 Detected" : "\u26A0 Missing");
-        new import_obsidian27.Setting(container).setName("Project root path").setDesc("Direct path being checked for Git").addText((text) => {
+        new import_obsidian28.Setting(container).setName("Project root path").setDesc("Direct path being checked for Git").addText((text) => {
           text.setValue(projectRoot).setDisabled(true);
         });
         if (remoteUrl) {
-          new import_obsidian27.Setting(container).setName("Remote URL").setDesc("Connected GitHub repository").addText((text) => {
+          new import_obsidian28.Setting(container).setName("Remote URL").setDesc("Connected GitHub repository").addText((text) => {
             text.setValue(remoteUrl).setDisabled(true);
           });
         }
@@ -14430,7 +14433,7 @@ var SettingsTab = class extends import_obsidian27.PluginSettingTab {
       }
     }
     if (!isFullyConfigured) {
-      new import_obsidian27.Setting(container).setName("Deployment and Git setup").setDesc("Choose a deployment platform and connect to GitHub.").addButton((button) => {
+      new import_obsidian28.Setting(container).setName("Deployment and Git setup").setDesc("Choose a deployment platform and connect to GitHub.").addButton((button) => {
         button.setButtonText("Setup...").onClick(() => {
           const modal = new SetupWizardModal(this.app, { currentStep: 7 }, this.plugin);
           modal.open();
@@ -14446,7 +14449,7 @@ var SettingsTab = class extends import_obsidian27.PluginSettingTab {
     const container = (_a = setting.settingEl.parentElement) != null ? _a : setting.settingEl;
     setting.settingEl.remove();
     if (!this.plugin.settings.projectRoot) {
-      new import_obsidian27.Setting(container).setName("Project not detected").setDesc("Complete the setup wizard first to detect your Astro project before configuring optimizations.");
+      new import_obsidian28.Setting(container).setName("Project not detected").setDesc("Complete the setup wizard first to detect your Astro project before configuring optimizations.");
       return;
     }
     const wizardState = {
@@ -14460,16 +14463,16 @@ var SettingsTab = class extends import_obsidian27.PluginSettingTab {
     };
     this.optimizer = new ProjectOptimizer(this.app, wizardState);
     const status = await this.optimizer.getStatus();
-    this.gitSetting = new import_obsidian27.Setting(container);
+    this.gitSetting = new import_obsidian28.Setting(container);
     this.updateGitSetting(status.gitIgnoreStatus);
-    this.viteSetting = new import_obsidian27.Setting(container);
+    this.viteSetting = new import_obsidian28.Setting(container);
     this.updateViteSetting(status.viteIgnoreStatus);
     if (status.gitHooksStatus !== "none") {
-      this.hooksSetting = new import_obsidian27.Setting(container);
+      this.hooksSetting = new import_obsidian28.Setting(container);
       this.updateHooksSetting(status.gitHooksStatus);
     }
     if (status.githubAutomationStatus !== "none") {
-      this.workflowsSetting = new import_obsidian27.Setting(container);
+      this.workflowsSetting = new import_obsidian28.Setting(container);
       this.updateWorkflowsSetting(status.githubAutomationStatus, status.githubAutomationFiles);
     }
   }
@@ -14482,7 +14485,7 @@ var SettingsTab = class extends import_obsidian27.PluginSettingTab {
   async render() {
     if (!this.contentEl) return;
     this.contentEl.empty();
-    const generalGroup = new import_obsidian27.SettingGroup(this.contentEl);
+    const generalGroup = new import_obsidian28.SettingGroup(this.contentEl);
     generalGroup.addSetting((setting) => {
       setting.setName("Open setup wizard").setDesc("Launch the setup wizard").addButton((button) => {
         button.setButtonText("Open wizard").setCta().onClick(() => {
@@ -14505,7 +14508,7 @@ var SettingsTab = class extends import_obsidian27.PluginSettingTab {
         });
       });
     });
-    const presetGroup = new import_obsidian27.SettingGroup(this.contentEl).setHeading("Preset configuration");
+    const presetGroup = new import_obsidian28.SettingGroup(this.contentEl).setHeading("Preset configuration");
     presetGroup.addSetting((setting) => {
       setting.setName("Preset folder name").setDesc("Folder name in the repository").addText((text) => {
         text.setPlaceholder("Example: starlight").setValue(this.plugin.settings.presetName).onChange(async (value) => {
@@ -14530,7 +14533,7 @@ var SettingsTab = class extends import_obsidian27.PluginSettingTab {
         });
       });
     });
-    const gitGroup = new import_obsidian27.SettingGroup(this.contentEl).setHeading("Git configuration");
+    const gitGroup = new import_obsidian28.SettingGroup(this.contentEl).setHeading("Git configuration");
     let isFullyConfigured = false;
     if (this.plugin.settings.projectRoot && this.plugin.settings.projectRoot.trim() !== "") {
       try {
@@ -14575,7 +14578,7 @@ var SettingsTab = class extends import_obsidian27.PluginSettingTab {
         });
       });
     }
-    const optimizationGroup = new import_obsidian27.SettingGroup(this.contentEl).setHeading("Project optimization (optional)");
+    const optimizationGroup = new import_obsidian28.SettingGroup(this.contentEl).setHeading("Project optimization (optional)");
     if (!this.plugin.settings.projectRoot) {
       optimizationGroup.addSetting((setting) => {
         setting.setName("Project not detected").setDesc("Complete the setup wizard first to detect your Astro project before configuring optimizations.");
@@ -14623,14 +14626,14 @@ var SettingsTab = class extends import_obsidian27.PluginSettingTab {
           if (success) {
             this.plugin.settings.ignoreConfig.gitIgnoreConfigured = true;
             await this.plugin.saveSettings();
-            new import_obsidian27.Notice("Git ignore updated");
+            new import_obsidian28.Notice("Git ignore updated");
           } else {
-            new import_obsidian27.Notice("Could not configure Git ignore: project root not detected");
+            new import_obsidian28.Notice("Could not configure Git ignore: project root not detected");
           }
           const newStatus = await this.optimizer.getStatus();
           this.updateGitSetting(newStatus.gitIgnoreStatus);
         } catch (error) {
-          new import_obsidian27.Notice(`Failed to update Git ignore: ${error instanceof Error ? error.message : String(error)}`);
+          new import_obsidian28.Notice(`Failed to update Git ignore: ${error instanceof Error ? error.message : String(error)}`);
         }
       });
     });
@@ -14645,14 +14648,14 @@ var SettingsTab = class extends import_obsidian27.PluginSettingTab {
           if (success) {
             this.plugin.settings.ignoreConfig.viteIgnoreConfigured = true;
             await this.plugin.saveSettings();
-            new import_obsidian27.Notice("Vite optimization applied");
+            new import_obsidian28.Notice("Vite optimization applied");
           } else {
-            new import_obsidian27.Notice("Could not configure Vite: project root not detected");
+            new import_obsidian28.Notice("Could not configure Vite: project root not detected");
           }
           const newStatus = await this.optimizer.getStatus();
           this.updateViteSetting(newStatus.viteIgnoreStatus);
         } catch (error) {
-          new import_obsidian27.Notice(`Failed to update Vite config: ${error instanceof Error ? error.message : String(error)}`);
+          new import_obsidian28.Notice(`Failed to update Vite config: ${error instanceof Error ? error.message : String(error)}`);
         }
       });
     });
@@ -14665,11 +14668,11 @@ var SettingsTab = class extends import_obsidian27.PluginSettingTab {
         button.setButtonText("Neutralize").setCta().onClick(async () => {
           try {
             this.optimizer.neutralizeGitHooks();
-            new import_obsidian27.Notice("Git hooks neutralized");
+            new import_obsidian28.Notice("Git hooks neutralized");
             const newStatus = await this.optimizer.getStatus();
             this.updateHooksSetting(newStatus.gitHooksStatus);
           } catch (error) {
-            new import_obsidian27.Notice(`Failed to neutralize git hooks: ${error instanceof Error ? error.message : String(error)}`);
+            new import_obsidian28.Notice(`Failed to neutralize git hooks: ${error instanceof Error ? error.message : String(error)}`);
           }
         });
       });
@@ -14687,11 +14690,11 @@ var SettingsTab = class extends import_obsidian27.PluginSettingTab {
         button.setButtonText("Remove").setWarning().onClick(async () => {
           try {
             const removed = this.optimizer.removeGithubAutomation();
-            new import_obsidian27.Notice(`Removed Dependabot config (${removed} file${removed === 1 ? "" : "s"})`);
+            new import_obsidian28.Notice(`Removed Dependabot config (${removed} file${removed === 1 ? "" : "s"})`);
             const newStatus = await this.optimizer.getStatus();
             this.updateWorkflowsSetting(newStatus.githubAutomationStatus, newStatus.githubAutomationFiles);
           } catch (error) {
-            new import_obsidian27.Notice(`Failed to remove Dependabot config: ${error instanceof Error ? error.message : String(error)}`);
+            new import_obsidian28.Notice(`Failed to remove Dependabot config: ${error instanceof Error ? error.message : String(error)}`);
           }
         });
       });
@@ -14899,7 +14902,7 @@ function createApi(plugin) {
 
 // src/main.ts
 var path12 = __toESM(require("path"), 1);
-var VaultCMSPlugin = class extends import_obsidian28.Plugin {
+var VaultCMSPlugin = class extends import_obsidian29.Plugin {
   async onload() {
     await this.loadSettings();
     this.api = createApi(this);
