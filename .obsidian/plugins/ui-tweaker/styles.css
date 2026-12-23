@@ -193,63 +193,63 @@ body.auto-hide-right-tab-headers-hide .mod-right-split .mod-top-right-space .wor
    ======================================== */
 
 /* Auto-collapse ribbon (Adrenaline style - collapses to thin strip until hover) */
-body:not(.is-mobile).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon.mod-left {
+body:not(.is-mobile).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary) {
 	flex-basis: 20px;
 	transition: flex-basis 0.5s ease;
 	background: var(--background-secondary);
 }
 
-body:not(.is-mobile).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon.mod-left:hover {
+body:not(.is-mobile).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary):hover {
 	flex-basis: 44px;
 	transition: flex-basis 0.1s ease;
 	background: var(--background-secondary);
 }
 
 /* Collapse the :before pseudo-element to match ribbon width */
-body:not(.is-mobile).auto-collapse-ribbon .workspace-ribbon.mod-left:before {
+body:not(.is-mobile).auto-collapse-ribbon .workspace-ribbon:is(.mod-left, .mod-primary):before {
 	width: 20px;
 	transition: width 0.5s ease;
 	background-color: var(--background-secondary);
 }
 
-body:not(.is-mobile).auto-collapse-ribbon .workspace-ribbon.mod-left:hover:before {
+body:not(.is-mobile).auto-collapse-ribbon .workspace-ribbon:is(.mod-left, .mod-primary):hover:before {
 	width: 44px;
 	transition: width 0.1s ease;
 	background-color: var(--background-secondary);
 }
 
-body:not(.is-mobile).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon.mod-left .side-dock-ribbon-action {
+body:not(.is-mobile).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary) .side-dock-ribbon-action {
 	width: 0px;
 	height: 27.3px;
 	padding: 3px;
 	transition: width 0.5s ease, background 0.2s ease, color 0.01s ease;
 }
 
-body:not(.is-mobile).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon.mod-left:hover .side-dock-ribbon-action {
+body:not(.is-mobile).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary):hover .side-dock-ribbon-action {
 	width: 33.333px;
 	transition: width 0.1s ease, background 0.2s ease, color 0.1s ease;
 }
 
 /* Sidebar toggle button matches ribbon collapse state */
-body:not(.is-mobile):not(.mod-macos).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon.mod-left .sidebar-toggle-button.mod-left {
+body:not(.is-mobile):not(.mod-macos).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary) .sidebar-toggle-button.mod-left {
 	width: 20px;
 	transition: width 0.5s ease;
 	padding-top: 6px;
 	padding-bottom: 6px;
 }
 
-body:not(.is-mobile):not(.mod-macos).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon.mod-left:hover .sidebar-toggle-button.mod-left {
+body:not(.is-mobile):not(.mod-macos).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary):hover .sidebar-toggle-button.mod-left {
 	width: 44px;
 	transition: width 0.1s ease;
 }
 
-body:not(.is-mobile):not(.mod-macos).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon.mod-left .sidebar-toggle-button.mod-left>.clickable-icon {
+body:not(.is-mobile):not(.mod-macos).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary) .sidebar-toggle-button.mod-left>.clickable-icon {
 	width: 0px;
 	padding: 3px;
 	transition: width 0.5s ease;
 }
 
-body:not(.is-mobile):not(.mod-macos).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon.mod-left:hover .sidebar-toggle-button.mod-left>.clickable-icon {
+body:not(.is-mobile):not(.mod-macos).auto-collapse-ribbon .workspace-ribbon.side-dock-ribbon:is(.mod-left, .mod-primary):hover .sidebar-toggle-button.mod-left>.clickable-icon {
 	width: 33.333px;
 	transition: width 0.1s ease;
 }
@@ -523,7 +523,7 @@ body.hider-right-sidebar-button-hide .sidebar-toggle-button.mod-right {
 }
 
 /* Reveal left sidebar button on hover (hover over ribbon area) */
-body:not(.is-mobile).hider-left-sidebar-button-reveal .workspace-ribbon.mod-left:hover .sidebar-toggle-button.mod-left,
+body:not(.is-mobile).hider-left-sidebar-button-reveal .workspace-ribbon:is(.mod-left, .mod-primary):hover .sidebar-toggle-button.mod-left,
 body:not(.is-mobile).hider-left-sidebar-button-reveal .sidebar-toggle-button.mod-left:hover {
 	opacity: 1;
 }
@@ -534,7 +534,7 @@ body:not(.is-mobile).hider-left-sidebar-button-reveal .sidebar-toggle-button.mod
 }
 
 /* Reveal right sidebar button on hover (hover over right sidebar area) */
-body:not(.is-mobile).hider-right-sidebar-button-reveal .workspace-ribbon.mod-right:hover .sidebar-toggle-button.mod-right,
+body:not(.is-mobile).hider-right-sidebar-button-reveal .workspace-ribbon:is(.mod-right, .mod-secondary):hover .sidebar-toggle-button.mod-right,
 body:not(.is-mobile).hider-right-sidebar-button-reveal .sidebar-toggle-button.mod-right:hover {
 	opacity: 1;
 }

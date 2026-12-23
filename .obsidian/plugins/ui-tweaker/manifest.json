@@ -1,7 +1,7 @@
 {
 	"id": "ui-tweaker",
 	"name": "UI Tweaker",
-	"version": "0.4.9",
+	"version": "0.4.11",
 	"minAppVersion": "1.11.0",
 	"description": "Add, hide, or modify various interface elements.",
 	"author": "David V. Kimball",
