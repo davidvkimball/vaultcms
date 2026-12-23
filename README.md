@@ -28,6 +28,10 @@ yarn create vaultcms
 
 *The installer detects your Astro project and defaults to `src/content` (use `.` for project root).*
 
+### Obsidian version
+
+Use Obsidian 1.16 or later. It renames, moves, and nests tags on its own, so Vault CMS no longer includes the Tag Wrangler plugin. To update, open **Settings > General** in Obsidian and select **Check for updates**. If you'd rather stay on an older version, you can install Tag Wrangler yourself from **Settings > Community plugins**.
+
 ### Manual Installation
 
 If you prefer to install manually, you can download the latest version of Vault CMS and place it directly into your Astro project.
